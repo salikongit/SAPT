@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { adminAPI, publicAPI } from '../services/api';
+import { useState, useEffect } from "react";
+import { adminAPI, publicAPI } from "../services/api";
 import {
   BarChart,
   Bar,
@@ -14,13 +14,13 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-} from 'recharts';
+} from "recharts";
 
-const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8'];
+const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042", "#8884d8"];
 
 const AdminDashboard = () => {
   const [subjects, setSubjects] = useState([]);
-  const [selectedSubject, setSelectedSubject] = useState('');
+  const [selectedSubject, setSelectedSubject] = useState("");
   const [attendanceSummary, setAttendanceSummary] = useState(null);
   const [marksSummary, setMarksSummary] = useState(null);
   const [performance, setPerformance] = useState([]);
@@ -45,7 +45,7 @@ const AdminDashboard = () => {
         setSelectedSubject(response.data.data[0].subjectId.toString());
       }
     } catch (err) {
-      console.error('Failed to fetch subjects:', err);
+      console.error("Failed to fetch subjects:", err);
     }
   };
 
@@ -59,7 +59,7 @@ const AdminDashboard = () => {
       setAttendanceSummary(attendanceRes.data.data);
       setMarksSummary(marksRes.data.data);
     } catch (err) {
-      console.error('Failed to fetch subject data:', err);
+      console.error("Failed to fetch subject data:", err);
     } finally {
       setLoading(false);
     }
@@ -70,7 +70,7 @@ const AdminDashboard = () => {
       const response = await adminAPI.getOverallPerformance();
       setPerformance(response.data.data || []);
     } catch (err) {
-      console.error('Failed to fetch performance:', err);
+      console.error("Failed to fetch performance:", err);
     }
   };
 
@@ -104,7 +104,9 @@ const AdminDashboard = () => {
   return (
     <div className="space-y-6">
       <div className="bg-white shadow rounded-lg p-6">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">Admin Dashboard</h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">
+          Admin Dashboard
+        </h2>
 
         <div className="mb-4">
           <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -138,7 +140,8 @@ const AdminDashboard = () => {
                   <div className="bg-blue-50 p-4 rounded-lg">
                     <p className="text-sm text-gray-600">Average Attendance</p>
                     <p className="text-2xl font-bold text-blue-600">
-                      {attendanceSummary.averageAttendance?.toFixed(2) || 'N/A'}%
+                      {attendanceSummary.averageAttendance?.toFixed(2) || "N/A"}
+                      %
                     </p>
                   </div>
                 </div>
@@ -152,7 +155,12 @@ const AdminDashboard = () => {
                       <ResponsiveContainer width="100%" height={300}>
                         <BarChart data={attendanceChartData}>
                           <CartesianGrid strokeDasharray="3 3" />
-                          <XAxis dataKey="name" angle={-45} textAnchor="end" height={100} />
+                          <XAxis
+                            dataKey="name"
+                            angle={-45}
+                            textAnchor="end"
+                            height={100}
+                          />
                           <YAxis />
                           <Tooltip />
                           <Legend />
@@ -199,19 +207,19 @@ const AdminDashboard = () => {
                   <div className="bg-green-50 p-4 rounded-lg">
                     <p className="text-sm text-gray-600">Average Marks</p>
                     <p className="text-2xl font-bold text-green-600">
-                      {marksSummary.averageMarks?.toFixed(2) || 'N/A'}
+                      {marksSummary.averageMarks?.toFixed(2) || "N/A"}
                     </p>
                   </div>
                   <div className="bg-blue-50 p-4 rounded-lg">
                     <p className="text-sm text-gray-600">Highest Marks</p>
                     <p className="text-2xl font-bold text-blue-600">
-                      {marksSummary.highestMarks?.toFixed(2) || 'N/A'}
+                      {marksSummary.highestMarks?.toFixed(2) || "N/A"}
                     </p>
                   </div>
                   <div className="bg-red-50 p-4 rounded-lg">
                     <p className="text-sm text-gray-600">Lowest Marks</p>
                     <p className="text-2xl font-bold text-red-600">
-                      {marksSummary.lowestMarks?.toFixed(2) || 'N/A'}
+                      {marksSummary.lowestMarks?.toFixed(2) || "N/A"}
                     </p>
                   </div>
                 </div>
@@ -222,7 +230,12 @@ const AdminDashboard = () => {
                     <ResponsiveContainer width="100%" height={300}>
                       <BarChart data={marksChartData}>
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="name" angle={-45} textAnchor="end" height={100} />
+                        <XAxis
+                          dataKey="name"
+                          angle={-45}
+                          textAnchor="end"
+                          height={100}
+                        />
                         <YAxis />
                         <Tooltip />
                         <Legend />
@@ -263,4 +276,3 @@ const AdminDashboard = () => {
 };
 
 export default AdminDashboard;
-

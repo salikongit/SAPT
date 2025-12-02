@@ -20,16 +20,33 @@ import AdminAttendance from "./pages/AdminAttendance";
 import AdminMarks from "./pages/AdminMarks";
 import AdminPerformance from "./pages/AdminPerformance";
 import Unauthorized from "./pages/Unauthorized";
+import PublicLayout from "./pages/PublicLayout";
+import Contact from "./pages/Contact";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 import "./style.css";
+import AboutUs from "./pages/AboutUs";
+import Landing from "./pages/Landing";
 
 function App() {
   return (
     <AuthProvider>
+      <ToastContainer position="top-right" autoClose={2500} />
+
       <Router>
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/unauthorized" element={<Unauthorized />} />
+
+          {/*Public Routes  */}
+
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<Landing />} />
+            <Route path="/about" element={<AboutUs />} />
+            <Route path="/contact" element={<Contact />} />
+          </Route>
 
           {/* Student Routes */}
           <Route
@@ -136,9 +153,6 @@ function App() {
               </ProtectedRoute>
             }
           />
-
-          {/* Default redirect */}
-          <Route path="/" element={<Navigate to="/login" replace />} />
         </Routes>
       </Router>
     </AuthProvider>

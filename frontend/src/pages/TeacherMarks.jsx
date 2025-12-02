@@ -1,19 +1,22 @@
-import { useState, useEffect } from 'react';
-import { teacherAPI, publicAPI } from '../services/api';
+import { useState, useEffect } from "react";
+import { teacherAPI, publicAPI } from "../services/api";
+import { toast } from "react-toastify";
+import ConfirmDeleteModal from "../components/ConfirmDeleteModal";
 
 const TeacherMarks = () => {
   const [students, setStudents] = useState([]);
   const [subjects, setSubjects] = useState([]);
   const [formData, setFormData] = useState({
-    studentId: '',
-    subjectId: '',
-    marks: '',
+    studentId: "",
+    subjectId: "",
+    marks: "",
   });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
-  const [message, setMessage] = useState('');
-  const [mode, setMode] = useState('add'); // 'add' or 'update'
+  const [message, setMessage] = useState("");
+  const [mode, setMode] = useState("add"); // 'add' or 'update'
+  const [showDeletePopup, setShowDeletePopup] = useState(false);
 
   useEffect(() => {
     fetchData();
@@ -29,7 +32,7 @@ const TeacherMarks = () => {
       setStudents(studentsRes.data.data.content || []);
       setSubjects(subjectsRes.data.data || []);
     } catch (err) {
-      console.error('Failed to fetch data:', err);
+      console.error("Failed to fetch data:", err);
     } finally {
       setLoading(false);
     }
@@ -39,9 +42,9 @@ const TeacherMarks = () => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: '' }));
+      setErrors((prev) => ({ ...prev, [name]: "" }));
     }
-    setMessage('');
+    setMessage("");
   };
 
   const validateMarks = (marks) => {
@@ -54,15 +57,15 @@ const TeacherMarks = () => {
     const newErrors = {};
 
     if (!formData.studentId) {
-      newErrors.studentId = 'Student is required';
+      newErrors.studentId = "Student is required";
     }
     if (!formData.subjectId) {
-      newErrors.subjectId = 'Subject is required';
+      newErrors.subjectId = "Subject is required";
     }
     if (!formData.marks) {
-      newErrors.marks = 'Marks are required';
+      newErrors.marks = "Marks are required";
     } else if (!validateMarks(formData.marks)) {
-      newErrors.marks = 'Marks must be between 0 and 100';
+      newErrors.marks = "Marks must be between 0 and 100";
     }
 
     if (Object.keys(newErrors).length > 0) {
@@ -72,29 +75,31 @@ const TeacherMarks = () => {
 
     setSubmitting(true);
     try {
-      if (mode === 'add') {
+      if (mode === "add") {
         await teacherAPI.addMarks({
           studentId: Number(formData.studentId),
           subjectId: Number(formData.subjectId),
           marks: parseFloat(formData.marks),
         });
-        setMessage('Marks added successfully!');
+        toast.success("Marks added successfully");
+        // setMessage('Marks added successfully!');
       } else {
         await teacherAPI.updateMarks({
           studentId: Number(formData.studentId),
           subjectId: Number(formData.subjectId),
           marks: parseFloat(formData.marks),
         });
-        setMessage('Marks updated successfully!');
+        // setMessage("Marks updated successfully!");
+        toast.success("Marks updated successfully!");
       }
       setFormData({
-        studentId: '',
-        subjectId: '',
-        marks: '',
+        studentId: "",
+        subjectId: "",
+        marks: "",
       });
-      setTimeout(() => setMessage(''), 3000);
+      setTimeout(() => setMessage(""), 3000);
     } catch (err) {
-      setMessage(err.response?.data?.message || 'Failed to save marks');
+      setMessage(err.response?.data?.message || "Failed to save marks");
     } finally {
       setSubmitting(false);
     }
@@ -102,29 +107,32 @@ const TeacherMarks = () => {
 
   const handleDelete = async () => {
     if (!formData.studentId || !formData.subjectId) {
-      setMessage('Please select student and subject');
+      toast.warn("Please select student and subject");
       return;
     }
 
-    if (!window.confirm('Are you sure you want to delete these marks?')) {
-      return;
-    }
+    setShowDeletePopup(true); // open popup
+  };
 
+  const confirmDelete = async () => {
+    setShowDeletePopup(false);
     setSubmitting(true);
+
     try {
       await teacherAPI.deleteMarks(
         Number(formData.studentId),
         Number(formData.subjectId)
       );
-      setMessage('Marks deleted successfully!');
+
+      toast.success("Marks deleted successfully!");
+
       setFormData({
-        studentId: '',
-        subjectId: '',
-        marks: '',
+        studentId: "",
+        subjectId: "",
+        marks: "",
       });
-      setTimeout(() => setMessage(''), 3000);
     } catch (err) {
-      setMessage(err.response?.data?.message || 'Failed to delete marks');
+      toast.error(err.response?.data?.message || "Failed to delete marks");
     } finally {
       setSubmitting(false);
     }
@@ -145,21 +153,21 @@ const TeacherMarks = () => {
           <h2 className="text-2xl font-bold text-gray-900">Manage Marks</h2>
           <div className="flex gap-2">
             <button
-              onClick={() => setMode('add')}
+              onClick={() => setMode("add")}
               className={`px-4 py-2 rounded-md text-sm font-medium ${
-                mode === 'add'
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-gray-200 text-gray-700'
+                mode === "add"
+                  ? "bg-indigo-600 text-white"
+                  : "bg-gray-200 text-gray-700"
               }`}
             >
               Add
             </button>
             <button
-              onClick={() => setMode('update')}
+              onClick={() => setMode("update")}
               className={`px-4 py-2 rounded-md text-sm font-medium ${
-                mode === 'update'
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-gray-200 text-gray-700'
+                mode === "update"
+                  ? "bg-indigo-600 text-white"
+                  : "bg-gray-200 text-gray-700"
               }`}
             >
               Update
@@ -170,9 +178,9 @@ const TeacherMarks = () => {
         {message && (
           <div
             className={`mb-4 px-4 py-3 rounded ${
-              message.includes('success')
-                ? 'bg-green-50 border border-green-400 text-green-700'
-                : 'bg-red-50 border border-red-400 text-red-700'
+              message.includes("success")
+                ? "bg-green-50 border border-green-400 text-green-700"
+                : "bg-red-50 border border-red-400 text-red-700"
             }`}
           >
             {message}
@@ -190,7 +198,7 @@ const TeacherMarks = () => {
                 value={formData.studentId}
                 onChange={handleChange}
                 className={`mt-1 block w-full px-3 py-2 border ${
-                  errors.studentId ? 'border-red-300' : 'border-gray-300'
+                  errors.studentId ? "border-red-300" : "border-gray-300"
                 } rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
               >
                 <option value="">Select a student</option>
@@ -214,7 +222,7 @@ const TeacherMarks = () => {
                 value={formData.subjectId}
                 onChange={handleChange}
                 className={`mt-1 block w-full px-3 py-2 border ${
-                  errors.subjectId ? 'border-red-300' : 'border-gray-300'
+                  errors.subjectId ? "border-red-300" : "border-gray-300"
                 } rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
               >
                 <option value="">Select a subject</option>
@@ -242,7 +250,7 @@ const TeacherMarks = () => {
                 value={formData.marks}
                 onChange={handleChange}
                 className={`mt-1 block w-full px-3 py-2 border ${
-                  errors.marks ? 'border-red-300' : 'border-gray-300'
+                  errors.marks ? "border-red-300" : "border-gray-300"
                 } rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
               />
               {errors.marks && (
@@ -258,12 +266,12 @@ const TeacherMarks = () => {
               className="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50"
             >
               {submitting
-                ? 'Saving...'
-                : mode === 'add'
-                ? 'Add Marks'
-                : 'Update Marks'}
+                ? "Saving..."
+                : mode === "add"
+                ? "Add Marks"
+                : "Update Marks"}
             </button>
-            {mode === 'update' && (
+            {mode === "update" && (
               <button
                 type="button"
                 onClick={handleDelete}
@@ -276,9 +284,14 @@ const TeacherMarks = () => {
           </div>
         </form>
       </div>
+
+      <ConfirmDeleteModal
+        open={showDeletePopup}
+        onCancel={() => setShowDeletePopup(false)}
+        onConfirm={confirmDelete}
+      />
     </div>
   );
 };
 
 export default TeacherMarks;
-

@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { studentAPI } from '../services/api';
+import { useState, useEffect } from "react";
+import { studentAPI } from "../services/api";
 import {
   LineChart,
   Line,
@@ -14,9 +14,9 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-} from 'recharts';
+} from "recharts";
 
-const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8'];
+const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042", "#8884d8"];
 
 const StudentDashboard = () => {
   const [dashboardData, setDashboardData] = useState(null);
@@ -29,7 +29,7 @@ const StudentDashboard = () => {
         const response = await studentAPI.getDashboard();
         setDashboardData(response.data.data);
       } catch (err) {
-        setError('Failed to load dashboard data');
+        setError("Failed to load dashboard data");
         console.error(err);
       } finally {
         setLoading(false);
@@ -61,10 +61,11 @@ const StudentDashboard = () => {
   const { profile, attendance, marks, performance } = dashboardData;
 
   // Prepare attendance chart data
-  const attendanceChartData = attendance?.map((item) => ({
-    date: new Date(item.date).toLocaleDateString(),
-    status: item.status === 'P' ? 1 : 0,
-  })) || [];
+  const attendanceChartData =
+    attendance?.map((item) => ({
+      date: new Date(item.date).toLocaleDateString(),
+      status: item.status === "P" ? 1 : 0,
+    })) || [];
 
   // Prepare marks chart data
   const marksChartData =
@@ -81,26 +82,26 @@ const StudentDashboard = () => {
     })) || [];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 ">
       <div className="bg-white shadow rounded-lg p-6">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">Dashboard</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           <div className="bg-blue-50 p-4 rounded-lg">
             <p className="text-sm text-gray-600">Overall Score</p>
             <p className="text-2xl font-bold text-blue-600">
-              {performance?.overallScore?.toFixed(2) || 'N/A'}%
+              {performance?.overallScore?.toFixed(2) || "N/A"}%
             </p>
           </div>
           <div className="bg-green-50 p-4 rounded-lg">
             <p className="text-sm text-gray-600">Average Marks</p>
             <p className="text-2xl font-bold text-green-600">
-              {performance?.averageMarks?.toFixed(2) || 'N/A'}
+              {performance?.averageMarks?.toFixed(2) || "N/A"}
             </p>
           </div>
           <div className="bg-purple-50 p-4 rounded-lg">
             <p className="text-sm text-gray-600">Attendance</p>
             <p className="text-2xl font-bold text-purple-600">
-              {performance?.attendancePercentage?.toFixed(2) || 'N/A'}%
+              {performance?.attendancePercentage?.toFixed(2) || "N/A"}%
             </p>
           </div>
         </div>
@@ -231,10 +232,10 @@ const StudentDashboard = () => {
                         {sp.subjectName}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                        {sp.marks?.toFixed(2) || 'N/A'}
+                        {sp.marks?.toFixed(2) || "N/A"}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                        {sp.attendancePercentage?.toFixed(2) || 'N/A'}%
+                        {sp.attendancePercentage?.toFixed(2) || "N/A"}%
                       </td>
                     </tr>
                   ))}
@@ -251,4 +252,3 @@ const StudentDashboard = () => {
 };
 
 export default StudentDashboard;
-
