@@ -1,17 +1,17 @@
-import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { publicAPI } from '../services/api';
+import { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { publicAPI } from "../services/api";
 
 const Register = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    password: '',
-    rollNo: '',
-    courseId: '',
-    phone: '',
-    address: '',
+    name: "",
+    email: "",
+    password: "",
+    rollNo: "",
+    courseId: "",
+    phone: "",
+    address: "",
   });
   const [courses, setCourses] = useState([]);
   const [errors, setErrors] = useState({});
@@ -26,7 +26,7 @@ const Register = () => {
         const response = await publicAPI.getCourses();
         setCourses(response.data.data);
       } catch (error) {
-        console.error('Failed to fetch courses:', error);
+        console.error("Failed to fetch courses:", error);
       } finally {
         setLoadingCourses(false);
       }
@@ -63,7 +63,7 @@ const Register = () => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: '' }));
+      setErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
 
@@ -72,44 +72,44 @@ const Register = () => {
     const newErrors = {};
 
     if (!formData.name) {
-      newErrors.name = 'Name is required';
+      newErrors.name = "Name is required";
     } else if (!validateName(formData.name)) {
-      newErrors.name = 'Name must be alphabetic and 3-50 characters long';
+      newErrors.name = "Name must be alphabetic and 3-50 characters long";
     }
 
     if (!formData.email) {
-      newErrors.email = 'Email is required';
+      newErrors.email = "Email is required";
     } else if (!validateEmail(formData.email)) {
-      newErrors.email = 'Invalid email format';
+      newErrors.email = "Invalid email format";
     }
 
     if (!formData.password) {
-      newErrors.password = 'Password is required';
+      newErrors.password = "Password is required";
     } else if (!validatePassword(formData.password)) {
       newErrors.password =
-        'Password must be 8+ chars with upper, lower and number';
+        "Password must be 8+ chars with upper, lower and number";
     }
 
     if (!formData.rollNo) {
-      newErrors.rollNo = 'Roll number is required';
+      newErrors.rollNo = "Roll number is required";
     } else if (!validateRollNo(formData.rollNo)) {
-      newErrors.rollNo = 'Roll number must be alphanumeric (4-20 chars)';
+      newErrors.rollNo = "Roll number must be alphanumeric (4-20 chars)";
     }
 
     if (!formData.courseId) {
-      newErrors.courseId = 'Course is required';
+      newErrors.courseId = "Course is required";
     }
 
     if (!formData.phone) {
-      newErrors.phone = 'Phone number is required';
+      newErrors.phone = "Phone number is required";
     } else if (!validatePhone(formData.phone)) {
-      newErrors.phone = 'Phone number must be 10 digits';
+      newErrors.phone = "Phone number must be 10 digits";
     }
 
     if (!formData.address) {
-      newErrors.address = 'Address is required';
+      newErrors.address = "Address is required";
     } else if (formData.address.length > 255) {
-      newErrors.address = 'Address cannot exceed 255 characters';
+      newErrors.address = "Address cannot exceed 255 characters";
     }
 
     if (Object.keys(newErrors).length > 0) {
@@ -125,15 +125,17 @@ const Register = () => {
     setLoading(false);
 
     if (result.success) {
-      navigate('/login', { state: { message: 'Registration successful! Please login.' } });
+      navigate("/login", {
+        state: { message: "Registration successful! Please login." },
+      });
     } else {
       setErrors({ submit: result.error });
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-2xl w-full space-y-8 bg-white p-8 rounded-lg shadow-xl">
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-sky-400 to-indigo-200 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-2xl w-full space-y-8 bg-white p-8 rounded-3xl shadow-xl">
         <div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
             Student Registration
@@ -151,7 +153,10 @@ const Register = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-700">
+              <label
+                htmlFor="name"
+                className="block text-sm font-medium text-gray-700"
+              >
                 Full Name
               </label>
               <input
@@ -160,7 +165,7 @@ const Register = () => {
                 type="text"
                 required
                 className={`mt-1 appearance-none relative block w-full px-3 py-2 border ${
-                  errors.name ? 'border-red-300' : 'border-gray-300'
+                  errors.name ? "border-red-300" : "border-gray-300"
                 } placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm`}
                 placeholder="John Doe"
                 value={formData.name}
@@ -172,7 +177,10 @@ const Register = () => {
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium text-gray-700"
+              >
                 Email
               </label>
               <input
@@ -181,7 +189,7 @@ const Register = () => {
                 type="email"
                 required
                 className={`mt-1 appearance-none relative block w-full px-3 py-2 border ${
-                  errors.email ? 'border-red-300' : 'border-gray-300'
+                  errors.email ? "border-red-300" : "border-gray-300"
                 } placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm`}
                 placeholder="john@example.com"
                 value={formData.email}
@@ -193,7 +201,10 @@ const Register = () => {
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+              <label
+                htmlFor="password"
+                className="block text-sm font-medium text-gray-700"
+              >
                 Password
               </label>
               <input
@@ -202,7 +213,7 @@ const Register = () => {
                 type="password"
                 required
                 className={`mt-1 appearance-none relative block w-full px-3 py-2 border ${
-                  errors.password ? 'border-red-300' : 'border-gray-300'
+                  errors.password ? "border-red-300" : "border-gray-300"
                 } placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm`}
                 placeholder="Password"
                 value={formData.password}
@@ -214,7 +225,10 @@ const Register = () => {
             </div>
 
             <div>
-              <label htmlFor="rollNo" className="block text-sm font-medium text-gray-700">
+              <label
+                htmlFor="rollNo"
+                className="block text-sm font-medium text-gray-700"
+              >
                 Roll Number
               </label>
               <input
@@ -223,9 +237,9 @@ const Register = () => {
                 type="text"
                 required
                 className={`mt-1 appearance-none relative block w-full px-3 py-2 border ${
-                  errors.rollNo ? 'border-red-300' : 'border-gray-300'
+                  errors.rollNo ? "border-red-300" : "border-gray-300"
                 } placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm`}
-                placeholder="ROLL123"
+                placeholder="ABCD-4 digits"
                 value={formData.rollNo}
                 onChange={handleChange}
               />
@@ -235,7 +249,10 @@ const Register = () => {
             </div>
 
             <div>
-              <label htmlFor="phone" className="block text-sm font-medium text-gray-700">
+              <label
+                htmlFor="phone"
+                className="block text-sm font-medium text-gray-700"
+              >
                 Phone Number
               </label>
               <input
@@ -244,7 +261,7 @@ const Register = () => {
                 type="tel"
                 required
                 className={`mt-1 appearance-none relative block w-full px-3 py-2 border ${
-                  errors.phone ? 'border-red-300' : 'border-gray-300'
+                  errors.phone ? "border-red-300" : "border-gray-300"
                 } placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm`}
                 placeholder="1234567890"
                 value={formData.phone}
@@ -256,7 +273,10 @@ const Register = () => {
             </div>
 
             <div>
-              <label htmlFor="courseId" className="block text-sm font-medium text-gray-700">
+              <label
+                htmlFor="courseId"
+                className="block text-sm font-medium text-gray-700"
+              >
                 Course
               </label>
               <select
@@ -264,7 +284,7 @@ const Register = () => {
                 name="courseId"
                 required
                 className={`mt-1 appearance-none relative block w-full px-3 py-2 border ${
-                  errors.courseId ? 'border-red-300' : 'border-gray-300'
+                  errors.courseId ? "border-red-300" : "border-gray-300"
                 } text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm`}
                 value={formData.courseId}
                 onChange={handleChange}
@@ -284,7 +304,10 @@ const Register = () => {
           </div>
 
           <div>
-            <label htmlFor="address" className="block text-sm font-medium text-gray-700">
+            <label
+              htmlFor="address"
+              className="block text-sm font-medium text-gray-700"
+            >
               Address
             </label>
             <textarea
@@ -293,7 +316,7 @@ const Register = () => {
               rows="3"
               required
               className={`mt-1 appearance-none relative block w-full px-3 py-2 border ${
-                errors.address ? 'border-red-300' : 'border-gray-300'
+                errors.address ? "border-red-300" : "border-gray-300"
               } placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm`}
               placeholder="Your address"
               value={formData.address}
@@ -308,15 +331,15 @@ const Register = () => {
             <button
               type="submit"
               disabled={loading || loadingCourses}
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50"
+              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-gray-600 hover:bg-neutral-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50"
             >
-              {loading ? 'Registering...' : 'Register'}
+              {loading ? "Registering..." : "Register"}
             </button>
           </div>
 
           <div className="text-center">
             <p className="text-sm text-gray-600">
-              Already have an account?{' '}
+              Already have an account?{" "}
               <Link
                 to="/login"
                 className="font-medium text-indigo-600 hover:text-indigo-500"
@@ -332,4 +355,3 @@ const Register = () => {
 };
 
 export default Register;
-
